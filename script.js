@@ -1,220 +1,288 @@
-// script.js
+/* ═════════════════════════════════════════
+   SAHIL KUMAR — PORTFOLIO SCRIPT
+   ═════════════════════════════════════════ */
 
-// 1. Mobile Menu Toggle
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
+// ── 1. NAVBAR ────────────────────────────
+const navbar = document.getElementById('navbar');
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
 
-if (hamburger) {
-  hamburger.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    // Change icon between bars and times
-    const icon = hamburger.querySelector('i');
-    if (navLinks.classList.contains('active')) {
-      icon.classList.remove('fa-bars');
-      icon.classList.add('fa-times');
-    } else {
-      icon.classList.remove('fa-times');
-      icon.classList.add('fa-bars');
+// Scroll effect
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const currentScroll = window.scrollY;
+  navbar.classList.toggle('scrolled', currentScroll > 50);
+  lastScroll = currentScroll;
+
+  // Highlight active nav link
+  const sections = document.querySelectorAll('section[id]');
+  sections.forEach(section => {
+    const top = section.offsetTop - 100;
+    const height = section.offsetHeight;
+    const id = section.getAttribute('id');
+    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (link) {
+      if (currentScroll >= top && currentScroll < top + height) {
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      }
     }
   });
+});
 
-  // Close menu when a link is clicked
-  const links = document.querySelectorAll('.nav-links a');
-  links.forEach(link => {
+// Mobile menu toggle
+if (hamburger) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
       navLinks.classList.remove('active');
-      const icon = hamburger.querySelector('i');
-      icon.classList.remove('fa-times');
-      icon.classList.add('fa-bars');
     });
   });
 }
 
-// 2. Typewriter Effect
-const typedTextSpan = document.getElementById("typewriter");
-const textArray = [
+// ── 2. TYPEWRITER ────────────────────────
+const typedEl = document.getElementById('typewriter');
+const phrases = [
   "Building scalable backends by day, researching ML by night.",
   "Spring Boot · Machine Learning · Research Intern @ NIT Sikkim",
   "Turning ideas into systems that actually work."
 ];
-const typingDelay = 50;
-const erasingDelay = 30;
-const newTextDelay = 2000;
-let textArrayIndex = 0;
-let charIndex = 0;
 
-function type() {
-  if (typedTextSpan) {
-    if (charIndex < textArray[textArrayIndex].length) {
-      typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
-      charIndex++;
-      setTimeout(type, typingDelay);
-    } else {
-      setTimeout(erase, newTextDelay);
-    }
+let phraseIdx = 0;
+let charIdx = 0;
+let isDeleting = false;
+let typeSpeed = 55;
+
+function typeLoop() {
+  if (!typedEl) return;
+
+  const currentPhrase = phrases[phraseIdx];
+  
+  if (isDeleting) {
+    typedEl.textContent = currentPhrase.substring(0, charIdx - 1);
+    charIdx--;
+    typeSpeed = 25;
+  } else {
+    typedEl.textContent = currentPhrase.substring(0, charIdx + 1);
+    charIdx++;
+    typeSpeed = 55;
   }
+
+  if (!isDeleting && charIdx === currentPhrase.length) {
+    typeSpeed = 2200;
+    isDeleting = true;
+  } else if (isDeleting && charIdx === 0) {
+    isDeleting = false;
+    phraseIdx = (phraseIdx + 1) % phrases.length;
+    typeSpeed = 500;
+  }
+
+  setTimeout(typeLoop, typeSpeed);
 }
 
-function erase() {
-  if (typedTextSpan) {
-    if (charIndex > 0) {
-      typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
-      charIndex--;
-      setTimeout(erase, erasingDelay);
-    } else {
-      textArrayIndex++;
-      if (textArrayIndex >= textArray.length) textArrayIndex = 0;
-      setTimeout(type, typingDelay + 1100);
-    }
-  }
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  if (textArray.length) setTimeout(type, newTextDelay + 250);
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(typeLoop, 1200);
 });
 
-// 3. Scroll Fade-In Animations
-const observerOptions = {
-  root: null,
-  rootMargin: '0px',
-  threshold: 0.1
-};
-
-const observer = new IntersectionObserver((entries, observer) => {
+// ── 3. SCROLL REVEAL ─────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+      revealObserver.unobserve(entry.target);
     }
   });
-}, observerOptions);
-
-document.querySelectorAll('.fade-in-up').forEach(element => {
-  observer.observe(element);
+}, {
+  threshold: 0.08,
+  rootMargin: '0px 0px -50px 0px'
 });
 
-// 4. Particle Background Implementation
-const canvas = document.getElementById('particles');
+document.querySelectorAll('.reveal').forEach(el => {
+  revealObserver.observe(el);
+});
+
+// ── 4. PARTICLE NETWORK BACKGROUND ──────
+const canvas = document.getElementById('particles-canvas');
 if (canvas) {
   const ctx = canvas.getContext('2d');
+  let width, height;
+  let particles = [];
+  let mouse = { x: null, y: null, radius: 150 };
 
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
 
-  let particlesArray;
+  resize();
+  window.addEventListener('resize', () => { resize(); initParticles(); });
+
+  window.addEventListener('mousemove', e => {
+    mouse.x = e.x;
+    mouse.y = e.y;
+  });
+
+  window.addEventListener('mouseout', () => {
+    mouse.x = null;
+    mouse.y = null;
+  });
 
   class Particle {
-    constructor(x, y, directionX, directionY, size, color) {
-      this.x = x;
-      this.y = y;
-      this.directionX = directionX;
-      this.directionY = directionY;
-      this.size = size;
-      this.color = color;
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.4;
+      this.vy = (Math.random() - 0.5) * 0.4;
+      this.size = Math.random() * 1.5 + 0.5;
+      this.baseAlpha = Math.random() * 0.4 + 0.1;
+      this.alpha = this.baseAlpha;
+    }
+
+    update() {
+      // Mouse interaction
+      if (mouse.x !== null && mouse.y !== null) {
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < mouse.radius) {
+          const force = (mouse.radius - dist) / mouse.radius;
+          this.vx -= (dx / dist) * force * 0.02;
+          this.vy -= (dy / dist) * force * 0.02;
+          this.alpha = Math.min(this.baseAlpha + force * 0.5, 0.8);
+        } else {
+          this.alpha += (this.baseAlpha - this.alpha) * 0.05;
+        }
+      }
+
+      this.x += this.vx;
+      this.y += this.vy;
+
+      // Boundary wrapping
+      if (this.x < 0) this.x = width;
+      if (this.x > width) this.x = 0;
+      if (this.y < 0) this.y = height;
+      if (this.y > height) this.y = 0;
+
+      // Slow down
+      this.vx *= 0.999;
+      this.vy *= 0.999;
     }
 
     draw() {
       ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
-      ctx.fillStyle = this.color;
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(99, 102, 241, ${this.alpha})`;
       ctx.fill();
-    }
-
-    update() {
-      if (this.x > canvas.width || this.x < 0) {
-        this.directionX = -this.directionX;
-      }
-      if (this.y > canvas.height || this.y < 0) {
-        this.directionY = -this.directionY;
-      }
-
-      this.x += this.directionX;
-      this.y += this.directionY;
-      this.draw();
     }
   }
 
   function initParticles() {
-    particlesArray = [];
-    let numberOfParticles = (canvas.height * canvas.width) / 15000;
-
-    for (let i = 0; i < numberOfParticles; i++) {
-      let size = (Math.random() * 2) + 1;
-      let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
-      let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
-      let directionX = (Math.random() * 0.5) - 0.25;
-      let directionY = (Math.random() * 0.5) - 0.25;
-      let color = 'rgba(99, 102, 241, 0.4)'; // Indigo accent 
-
-      particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+    particles = [];
+    const count = Math.min(Math.floor((width * height) / 18000), 120);
+    for (let i = 0; i < count; i++) {
+      particles.push(new Particle());
     }
-  }
-
-  function animateParticles() {
-    requestAnimationFrame(animateParticles);
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-
-    for (let i = 0; i < particlesArray.length; i++) {
-      particlesArray[i].update();
-    }
-    drawConnections();
   }
 
   function drawConnections() {
-    let opacityValue = 1;
-    for (let a = 0; a < particlesArray.length; a++) {
-      for (let b = a; b < particlesArray.length; b++) {
-        let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
-          + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
-        if (distance < (canvas.width / 10) * (canvas.height / 10)) {
-          opacityValue = 1 - (distance / 15000);
-          ctx.strokeStyle = `rgba(99, 102, 241, ${opacityValue * 0.15})`;
-          ctx.lineWidth = 1;
+    const maxDist = 130;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * 0.12;
           ctx.beginPath();
-          ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-          ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+          ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`;
+          ctx.lineWidth = 0.6;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
           ctx.stroke();
         }
       }
     }
   }
 
-  window.addEventListener('resize', () => {
-    canvas.width = innerWidth;
-    canvas.height = innerHeight;
-    initParticles();
-  });
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+
+    drawConnections();
+    requestAnimationFrame(animate);
+  }
 
   initParticles();
-  animateParticles();
+  animate();
 }
 
-// 5. Contact Form Handler (Simulated)
+// ── 5. 3D TILT EFFECT ON PROJECT CARDS ──
+document.querySelectorAll('.tilt-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -4;
+    const rotateY = ((x - centerX) / centerX) * 4;
+
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+  });
+});
+
+// ── 6. CONTACT FORM ──────────────────────
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
-  contactForm.addEventListener('submit', function (e) {
+  contactForm.addEventListener('submit', function(e) {
     e.preventDefault();
-    const submitBtn = document.getElementById('submit-btn');
-    const btnText = submitBtn.querySelector('.btn-text');
-    const btnIcon = submitBtn.querySelector('i');
-
-    // Loading State
-    btnText.textContent = "Sending...";
-    btnIcon.className = "fas fa-circle-notch fa-spin";
-    submitBtn.disabled = true;
-
-    // Simulate network request
+    const btn = document.getElementById('submit-btn');
+    const btnText = btn.querySelector('.btn-text');
+    const btnIcon = btn.querySelector('i');
+    
+    btnText.textContent = 'Sending...';
+    btnIcon.className = 'fas fa-circle-notch fa-spin';
+    btn.disabled = true;
+    btn.style.opacity = '0.7';
+    
     setTimeout(() => {
-      btnText.textContent = "Message Sent!";
-      btnIcon.className = "fas fa-check";
+      btnText.textContent = 'Message Sent!';
+      btnIcon.className = 'fas fa-check';
+      btn.style.opacity = '1';
       contactForm.reset();
-
-      // Reset button after 3 seconds
+      
       setTimeout(() => {
-        btnText.textContent = "Send Message";
-        btnIcon.className = "fas fa-paper-plane";
-        submitBtn.disabled = false;
+        btnText.textContent = 'Send Message';
+        btnIcon.className = 'fas fa-paper-plane';
+        btn.disabled = false;
       }, 3000);
     }, 1500);
   });
 }
+
+// ── 7. SMOOTH SCROLL FOR CTA ─────────────
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+      const top = target.offsetTop - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});

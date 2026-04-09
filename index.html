@@ -3,148 +3,248 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sahil Kumar | Backend Engineer & ML Researcher Portfolio" />
+  <meta name="description" content="Sahil Kumar — Backend Engineer & ML Researcher. Building production-grade microservices with Spring Boot and designing ML pipelines. Research Intern at NIT Sikkim." />
+  <meta name="keywords" content="Sahil Kumar, Backend Engineer, ML Researcher, Spring Boot, Java, Machine Learning, Portfolio" />
+  <meta name="author" content="Sahil Kumar" />
   <title>Sahil Kumar | Backend Engineer & ML Researcher</title>
-  
-  <!-- Fonts: Inter, Space Grotesk, JetBrains Mono -->
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
   <link rel="stylesheet" href="style.css" />
-  <!-- Font Awesome for Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
-  <!-- Canvas for Hero Particles -->
-  <canvas id="particles"></canvas>
-  
+  <!-- Animated Grid Background -->
+  <div class="grid-bg"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- NAVBAR -->
   <nav id="navbar">
     <div class="nav-container">
-      <a href="#hero" class="brand">SK.</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#achievements">Achievements</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <a href="#hero" class="brand">
+        <span class="brand-bracket">&lt;</span>SK<span class="brand-bracket"> /&gt;</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" data-text="About">About</a></li>
+        <li><a href="#skills" data-text="Skills">Skills</a></li>
+        <li><a href="#experience" data-text="Experience">Experience</a></li>
+        <li><a href="#projects" data-text="Projects">Projects</a></li>
+        <li><a href="#achievements" data-text="Achievements">Achievements</a></li>
+        <li><a href="#certifications" data-text="Certs">Certifications</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
       </ul>
-      <button class="hamburger">
-        <i class="fas fa-bars"></i>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
   <main>
-    <!-- HERO SECTION -->
-    <section id="hero" class="hero-section">
-      <div class="hero-content">
-        <div class="hero-text fade-in-up">
-          <h1>Hi, I'm <span class="gradient-text">Sahil Kumar</span></h1>
-          <h2 class="typewriter-container">
-            <span id="typewriter"></span><span class="cursor">|</span>
-          </h2>
-          <div class="cta-buttons">
-            <a href="#projects" class="btn btn-primary">View My Work</a>
-            <a href="#" class="btn btn-secondary"><i class="fas fa-download"></i> Download Resume</a>
+    <!-- ═══════════ HERO ═══════════ -->
+    <section id="hero">
+      <div class="hero-container">
+        <div class="hero-left reveal">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            Available for Opportunities
           </div>
-          <div class="social-icons">
-            <a href="https://www.linkedin.com/in/sahilkkk" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/SahillKumarr" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://leetcode.com/u/yz1yANXk4J/" target="_blank" aria-label="LeetCode"><i class="fas fa-code"></i></a>
+          <h1 class="hero-title">
+            Hi, I'm
+            <span class="glitch-wrapper">
+              <span class="glitch" data-text="Sahil Kumar">Sahil Kumar</span>
+            </span>
+          </h1>
+          <div class="typewriter-wrapper">
+            <span class="typewriter-prefix">&gt;&nbsp;</span>
+            <span id="typewriter"></span>
+            <span class="cursor">_</span>
+          </div>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn-glow">
+              <span>View My Work</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#" class="btn-outline-glow">
+              <i class="fas fa-download"></i>
+              <span>Resume</span>
+            </a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://www.linkedin.com/in/sahilkkk" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon-link">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/SahillKumarr" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon-link">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="https://leetcode.com/u/yz1yANXk4J/" target="_blank" rel="noopener" aria-label="LeetCode" class="social-icon-link">
+              <i class="fas fa-code"></i>
+            </a>
+            <a href="mailto:kumarsahil082004@gmail.com" aria-label="Email" class="social-icon-link">
+              <i class="fas fa-envelope"></i>
+            </a>
           </div>
         </div>
-        <div class="hero-image fade-in-up" style="animation-delay: 0.2s;">
-          <div class="avatar-placeholder">
-            <span class="placeholder-text">Add your photo here</span>
+        <div class="hero-right reveal" style="--delay: 0.3s">
+          <div class="avatar-container">
+            <div class="avatar-ring"></div>
+            <div class="avatar-ring ring-2"></div>
+            <div class="avatar-placeholder">
+              <!-- Replace the div below with: <img src="avatar.jpg" alt="Sahil Kumar" /> -->
+              <div class="avatar-inner">
+                <i class="fas fa-user"></i>
+                <span>Add Photo</span>
+              </div>
+            </div>
+            <div class="floating-tag tag-1">Spring Boot</div>
+            <div class="floating-tag tag-2">ML Research</div>
+            <div class="floating-tag tag-3">Java</div>
           </div>
         </div>
       </div>
+      <div class="scroll-indicator">
+        <div class="mouse">
+          <div class="wheel"></div>
+        </div>
+        <span>Scroll Down</span>
+      </div>
     </section>
 
-    <!-- ABOUT SECTION -->
+    <!-- ═══════════ ABOUT ═══════════ -->
     <section id="about" class="section">
-      <div class="container fade-in-up">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-card">
-          <p class="bio">
-            "I'm Sahil Kumar, a 3rd-year Information Technology student at IEM Kolkata (CGPA: 9.16) with a deep passion for backend engineering and machine learning research. I specialize in building production-grade microservices with Java Spring Boot and designing ML pipelines from scratch. I'm currently a Machine Learning Research Intern at NIT Sikkim, where I'm co-authoring a research paper on HuBERT-based audio watermarking. I love working at the intersection of robust engineering and intelligent systems."
-          </p>
-          <div class="about-meta">
-            <div class="meta-item"><i class="fas fa-map-marker-alt"></i> Kolkata, India</div>
-            <div class="meta-item"><i class="fas fa-graduation-cap"></i> IEM Kolkata, B.Tech IT (Expected May 2027)</div>
-            <div class="meta-item"><i class="fas fa-star"></i> CGPA: 9.16</div>
+      <div class="container">
+        <h2 class="section-heading reveal">
+          <span class="heading-number">01.</span> About Me
+        </h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              I'm a <strong>3rd-year Information Technology</strong> student at IEM Kolkata with a deep passion for
+              <span class="highlight">backend engineering</span> and
+              <span class="highlight">machine learning research</span>.
+            </p>
+            <p>
+              I specialize in building production-grade microservices with <strong>Java Spring Boot</strong> and 
+              designing ML pipelines from scratch. Currently a <strong>Machine Learning Research Intern at NIT Sikkim</strong>, 
+              co-authoring a research paper on HuBERT-based audio watermarking.
+            </p>
+            <p>
+              I love working at the intersection of <em>robust engineering</em> and <em>intelligent systems</em>.
+            </p>
+          </div>
+          <div class="about-terminal reveal" style="--delay: 0.2s">
+            <div class="terminal-window">
+              <div class="terminal-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-title">sahil@portfolio:~</span>
+              </div>
+              <div class="terminal-body">
+                <div class="terminal-line"><span class="prompt">$</span> cat about.json</div>
+                <pre class="terminal-output">{
+  <span class="json-key">"location"</span>: <span class="json-value">"Kolkata, India"</span>,
+  <span class="json-key">"university"</span>: <span class="json-value">"IEM Kolkata"</span>,
+  <span class="json-key">"degree"</span>: <span class="json-value">"B.Tech IT"</span>,
+  <span class="json-key">"graduation"</span>: <span class="json-value">"May 2027"</span>,
+  <span class="json-key">"cgpa"</span>: <span class="json-number">9.16</span>,
+  <span class="json-key">"focus"</span>: [
+    <span class="json-value">"Backend Engineering"</span>,
+    <span class="json-value">"ML Research"</span>
+  ]
+}</pre>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SKILLS SECTION -->
+    <!-- ═══════════ SKILLS ═══════════ -->
     <section id="skills" class="section">
-      <div class="container fade-in-up">
-        <h2 class="section-title">Skills & Technologies</h2>
-        <div class="skills-grid">
-          
-          <div class="skill-category card">
-            <h3>Languages</h3>
-            <div class="badges">
-              <span class="badge">Java</span>
-              <span class="badge">Python</span>
-              <span class="badge">SQL</span>
+      <div class="container">
+        <h2 class="section-heading reveal">
+          <span class="heading-number">02.</span> Skills & Technologies
+        </h2>
+        <div class="skills-categories">
+
+          <div class="skill-group reveal">
+            <div class="skill-group-header">
+              <i class="fas fa-laptop-code"></i>
+              <h3>Languages</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag" data-level="advanced">Java</span>
+              <span class="skill-tag" data-level="advanced">Python</span>
+              <span class="skill-tag" data-level="intermediate">SQL</span>
             </div>
           </div>
 
-          <div class="skill-category card">
-            <h3>Backend</h3>
-            <div class="badges">
-              <span class="badge">Spring Boot</span>
-              <span class="badge">Spring MVC</span>
-              <span class="badge">Spring Data JPA</span>
-              <span class="badge">Hibernate</span>
-              <span class="badge">RESTful APIs</span>
-              <span class="badge">Microservices</span>
-              <span class="badge">WebSocket/STOMP</span>
-              <span class="badge">Spring Security</span>
-              <span class="badge">JWT</span>
-              <span class="badge">Redis</span>
-              <span class="badge">Bucket4j</span>
+          <div class="skill-group reveal" style="--delay: 0.1s">
+            <div class="skill-group-header">
+              <i class="fas fa-server"></i>
+              <h3>Backend</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag" data-level="advanced">Spring Boot</span>
+              <span class="skill-tag">Spring MVC</span>
+              <span class="skill-tag">Spring Data JPA</span>
+              <span class="skill-tag">Hibernate</span>
+              <span class="skill-tag" data-level="advanced">RESTful APIs</span>
+              <span class="skill-tag" data-level="advanced">Microservices</span>
+              <span class="skill-tag">WebSocket/STOMP</span>
+              <span class="skill-tag">Spring Security</span>
+              <span class="skill-tag">JWT</span>
+              <span class="skill-tag">Redis</span>
+              <span class="skill-tag">Bucket4j</span>
             </div>
           </div>
 
-          <div class="skill-category card">
-            <h3>AI / ML</h3>
-            <div class="badges">
-              <span class="badge">Deep Learning</span>
-              <span class="badge">Generative AI</span>
-              <span class="badge">LLMs</span>
-              <span class="badge">HuBERT</span>
-              <span class="badge">Audio Processing</span>
-              <span class="badge">Neural Decoding</span>
+          <div class="skill-group reveal" style="--delay: 0.2s">
+            <div class="skill-group-header">
+              <i class="fas fa-brain"></i>
+              <h3>AI / ML</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag" data-level="advanced">Deep Learning</span>
+              <span class="skill-tag">Generative AI</span>
+              <span class="skill-tag">LLMs</span>
+              <span class="skill-tag">HuBERT</span>
+              <span class="skill-tag">Audio Processing</span>
+              <span class="skill-tag">Neural Decoding</span>
             </div>
           </div>
 
-          <div class="skill-category card">
-            <h3>Databases</h3>
-            <div class="badges">
-              <span class="badge">MySQL</span>
-              <span class="badge">MongoDB</span>
+          <div class="skill-group reveal" style="--delay: 0.3s">
+            <div class="skill-group-header">
+              <i class="fas fa-database"></i>
+              <h3>Databases</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag" data-level="advanced">MySQL</span>
+              <span class="skill-tag">MongoDB</span>
             </div>
           </div>
 
-          <div class="skill-category card">
-            <h3>Tools & Platforms</h3>
-            <div class="badges">
-              <span class="badge">Git</span>
-              <span class="badge">GitHub</span>
-              <span class="badge">Postman</span>
-              <span class="badge">Maven</span>
-              <span class="badge">Docker</span>
-              <span class="badge">IntelliJ IDEA</span>
-              <span class="badge">VS Code</span>
-              <span class="badge">Linux</span>
-              <span class="badge">Swagger/OpenAPI</span>
+          <div class="skill-group reveal" style="--delay: 0.4s">
+            <div class="skill-group-header">
+              <i class="fas fa-tools"></i>
+              <h3>Tools & Platforms</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+              <span class="skill-tag">Postman</span>
+              <span class="skill-tag">Maven</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">IntelliJ IDEA</span>
+              <span class="skill-tag">VS Code</span>
+              <span class="skill-tag">Linux</span>
+              <span class="skill-tag">Swagger/OpenAPI</span>
             </div>
           </div>
 
@@ -152,31 +252,31 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE SECTION -->
+    <!-- ═══════════ EXPERIENCE ═══════════ -->
     <section id="experience" class="section">
-      <div class="container fade-in-up">
-        <h2 class="section-title">Experience</h2>
-        <div class="timeline">
-          <div class="timeline-item card relative-card">
-            <div class="timeline-header">
-              <div>
+      <div class="container">
+        <h2 class="section-heading reveal">
+          <span class="heading-number">03.</span> Experience
+        </h2>
+        <div class="exp-timeline">
+          <div class="exp-card glass-card reveal">
+            <div class="exp-glow"></div>
+            <div class="exp-header">
+              <div class="exp-title-group">
                 <h3>Machine Learning Research Intern</h3>
-                <h4>National Institute of Technology (NIT) Sikkim</h4>
+                <h4><i class="fas fa-building"></i> National Institute of Technology (NIT) Sikkim</h4>
               </div>
-              <div class="timeline-meta">
-                <span><i class="far fa-calendar-alt"></i> May 2025 – Aug 2025</span>
-                <span><i class="fas fa-map-marker-alt"></i> Sikkim, India</span>
+              <div class="exp-meta">
+                <span class="exp-date"><i class="far fa-calendar"></i> May 2025 – Aug 2025</span>
+                <span class="exp-location"><i class="fas fa-map-marker-alt"></i> Sikkim, India</span>
               </div>
             </div>
-            
-            <div class="chip-container">
-              <span class="chip"><i class="fas fa-medal"></i> Certified Internship</span>
-              <span class="chip"><i class="fas fa-file-alt"></i> Research Paper in Progress</span>
+            <div class="exp-chips">
+              <span class="chip-glow"><i class="fas fa-medal"></i> Certified Internship</span>
+              <span class="chip-glow"><i class="fas fa-file-alt"></i> Research Paper in Progress</span>
             </div>
-
-            <p class="certified-text"><em>Certified by NIT Sikkim on topic: Generative AI & Audio Watermarking</em></p>
-            
-            <ul class="experience-list">
+            <p class="exp-certified"><em>Certified by NIT Sikkim — Generative AI & Audio Watermarking</em></p>
+            <ul class="exp-bullets">
               <li>Designed a robust audio watermarking system by embedding information in HuBERT's latent space, implementing spectral perturbations guided by BCH-encoded message bits — resilient to compression and noise.</li>
               <li>Developed a neural decoder with ECC and majority voting, achieving high SNR and PESQ with &lt;15% BER.</li>
               <li>Built a full pipeline for watermark embedding, distortion simulation, dataset creation, training, and evaluation.</li>
@@ -189,197 +289,220 @@
       </div>
     </section>
 
-    <!-- PROJECTS SECTION -->
+    <!-- ═══════════ PROJECTS ═══════════ -->
     <section id="projects" class="section">
-      <div class="container fade-in-up">
-        <h2 class="section-title">Projects</h2>
-        <div class="project-grid">
-          
-          <!-- Project 1 -->
-          <div class="project-card card">
-            <div class="project-status continuing">
-              <span><i class="fas fa-circle-notch fa-spin"></i> Ongoing</span>
+      <div class="container">
+        <h2 class="section-heading reveal">
+          <span class="heading-number">04.</span> Projects
+        </h2>
+        <div class="projects-grid">
+
+          <!-- Project 1: DevPulse -->
+          <div class="project-card glass-card tilt-card reveal">
+            <div class="project-card-glow"></div>
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-heartbeat"></i></div>
+              <div class="project-links">
+                <span class="status-badge ongoing"><i class="fas fa-circle"></i> Ongoing</span>
+                <a href="https://github.com/SahillKumarr" target="_blank" class="project-link-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              </div>
             </div>
-            <h3>DevPulse</h3>
+            <h3 class="project-title">DevPulse</h3>
             <p class="project-subtitle">Application Health Monitoring & Alerting System</p>
-            <div class="badges tech-stack">
-              <span class="badge tech">Java 21</span>
-              <span class="badge tech">Spring Boot 3.x</span>
-              <span class="badge tech">Spring Security</span>
-              <span class="badge tech">JWT</span>
-              <span class="badge tech">MySQL</span>
-              <span class="badge tech">WebSocket/STOMP</span>
-              <span class="badge tech">Redis</span>
-              <span class="badge tech">Docker</span>
-              <span class="badge tech">Swagger</span>
-              <span class="badge tech">JUnit 5</span>
-            </div>
             <p class="project-desc">A full-featured backend system inspired by Datadog/New Relic. Applications register themselves, send real-time metrics, and DevPulse tracks health, triggers intelligent alerts, and broadcasts real-time notifications.</p>
-            <ul class="project-features">
-              <li>Microservice architecture: REST APIs &rarr; JWT &rarr; WebSocket Alerts &rarr; Scheduled Pinging &rarr; Redis + Bucket4j</li>
-              <li>JWT-secured REST APIs with RBAC</li>
-              <li>Real-time alert broadcasting via WebSocket + STOMP protocol</li>
-              <li>Automated health pinger using <code>@Scheduled</code> — emails critical alerts via JavaMailSender</li>
-              <li>Redis cache-aside pattern; Bucket4j rate limiting (60 req/min)</li>
-              <li>Threshold-based alerts: HIGH_CPU, HIGH_MEMORY, SLOW_RESPONSE, APP_DOWN</li>
-            </ul>
-            <a href="https://github.com/SahillKumarr" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> View Repository</a>
+            <div class="project-features-grid">
+              <div class="feature-item"><i class="fas fa-check"></i> JWT + RBAC secured REST APIs</div>
+              <div class="feature-item"><i class="fas fa-check"></i> WebSocket + STOMP real-time alerts</div>
+              <div class="feature-item"><i class="fas fa-check"></i> Redis cache-aside + Bucket4j rate limiting</div>
+              <div class="feature-item"><i class="fas fa-check"></i> Scheduled health pinger + email alerts</div>
+              <div class="feature-item"><i class="fas fa-check"></i> Threshold-based alert engine</div>
+              <div class="feature-item"><i class="fas fa-check"></i> Docker + Swagger docs</div>
+            </div>
+            <div class="project-stack">
+              <span>Java 21</span><span>Spring Boot 3.x</span><span>MySQL</span><span>Redis</span><span>Docker</span><span>WebSocket</span><span>JUnit 5</span>
+            </div>
           </div>
 
-          <!-- Project 2 -->
-          <div class="project-card card">
-            <div class="project-status completed">
-              <span><i class="fas fa-check-circle"></i> Completed</span>
+          <!-- Project 2: E-Commerce -->
+          <div class="project-card glass-card tilt-card reveal" style="--delay: 0.15s">
+            <div class="project-card-glow"></div>
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+              <div class="project-links">
+                <span class="status-badge completed"><i class="fas fa-check-circle"></i> Completed</span>
+                <a href="https://github.com/SahillKumarr" target="_blank" class="project-link-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              </div>
             </div>
-            <h3>E-Commerce Backend API Engine</h3>
-            <div class="badges tech-stack">
-              <span class="badge tech">Java</span>
-              <span class="badge tech">Spring Boot</span>
-              <span class="badge tech">MySQL</span>
-            </div>
+            <h3 class="project-title">E-Commerce Backend API</h3>
             <p class="project-desc">A scalable Spring Boot microservice with normalized MySQL schemas for user management, inventory, and transaction processing.</p>
-            <ul class="project-features">
-              <li>Secured RESTful APIs for authentication, product catalog, and cart management</li>
-              <li>Normalized MySQL schema design</li>
-              <li>20% reduction in response time through query optimization</li>
-              <li>Clean layered architecture: Controllers &rarr; Services &rarr; Repositories</li>
-            </ul>
-            <a href="https://github.com/SahillKumarr" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> View Repository</a>
+            <div class="project-features-grid">
+              <div class="feature-item"><i class="fas fa-check"></i> Secured REST APIs for auth & catalog</div>
+              <div class="feature-item"><i class="fas fa-check"></i> Normalized MySQL schema design</div>
+              <div class="feature-item"><i class="fas fa-check"></i> 20% faster via query optimization</div>
+              <div class="feature-item"><i class="fas fa-check"></i> Clean layered architecture</div>
+            </div>
+            <div class="project-stack">
+              <span>Java</span><span>Spring Boot</span><span>MySQL</span><span>Postman</span>
+            </div>
           </div>
 
-          <!-- Project 3 -->
-          <div class="project-card card">
-            <div class="project-status continuing">
-              <span><i class="fas fa-circle-notch fa-spin"></i> Ongoing</span>
+          <!-- Project 3: Fraud Detection -->
+          <div class="project-card glass-card tilt-card reveal" style="--delay: 0.3s">
+            <div class="project-card-glow"></div>
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+              <div class="project-links">
+                <span class="status-badge ongoing"><i class="fas fa-circle"></i> Ongoing</span>
+                <a href="https://github.com/SahillKumarr" target="_blank" class="project-link-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              </div>
             </div>
-            <h3>Transaction Fraud Detection System</h3>
-            <div class="badges tech-stack">
-              <span class="badge tech">Java</span>
-              <span class="badge tech">Spring Boot</span>
-              <span class="badge tech">Python</span>
-              <span class="badge tech">ML</span>
+            <h3 class="project-title">Fraud Detection System</h3>
+            <p class="project-desc">A dual-microservice system bridging Spring Boot backend with a Python AI service for real-time transaction fraud detection.</p>
+            <div class="project-features-grid">
+              <div class="feature-item"><i class="fas fa-check"></i> Spring Boot → Python AI pipeline</div>
+              <div class="feature-item"><i class="fas fa-check"></i> ML classification for anomaly detection</div>
+              <div class="feature-item"><i class="fas fa-check"></i> Polyglot microservice architecture</div>
             </div>
-            <p class="project-desc">A dual-microservice system bridging Spring Boot backend with a Python AI service for real-time fraud detection.</p>
-            <ul class="project-features">
-              <li>Spring Boot backend routes transaction data to a Python AI microservice</li>
-              <li>ML classification model detects anomalies and flags fraud with high precision</li>
-              <li>Polyglot microservice architecture (Java &harr; Python over HTTP)</li>
-            </ul>
-            <a href="https://github.com/SahillKumarr" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> View Repository</a>
+            <div class="project-stack">
+              <span>Java</span><span>Spring Boot</span><span>Python</span><span>ML</span>
+            </div>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- ACHIEVEMENTS SECTION -->
+    <!-- ═══════════ ACHIEVEMENTS ═══════════ -->
     <section id="achievements" class="section">
-      <div class="container fade-in-up">
-        <h2 class="section-title">Achievements</h2>
-        <div class="achievements-grid">
-          <div class="achievement-card card">
-            <div class="icon-wrap"><i class="fas fa-trophy"></i></div>
-            <div class="achievement-info">
-              <h3>IndiaAI Impact Gen-AI Hackathon</h3>
-              <span class="date">Sep 2025</span>
+      <div class="container">
+        <h2 class="section-heading reveal">
+          <span class="heading-number">05.</span> Achievements
+        </h2>
+        <div class="achievements-list">
+
+          <div class="achievement-item glass-card reveal">
+            <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+            <div class="achievement-content">
+              <div class="achievement-top">
+                <h3>IndiaAI Impact Gen-AI Hackathon</h3>
+                <span class="achievement-date">Sep 2025</span>
+              </div>
               <p>Participated in a national-level Generative AI hackathon organized by the Centre for Networked Intelligence, IISc in partnership with IBM Research.</p>
             </div>
           </div>
-          
-          <div class="achievement-card card">
-            <div class="icon-wrap"><i class="fas fa-microscope"></i></div>
-            <div class="achievement-info">
-              <h3>HuBERT Audio Watermarking Framework</h3>
-              <p>Designed and implemented a robust evaluation framework to assess the performance of the HuBERT-based watermarking algorithm using a dataset of 1,000+ diverse audio samples.</p>
+
+          <div class="achievement-item glass-card reveal" style="--delay: 0.1s">
+            <div class="achievement-icon"><i class="fas fa-microscope"></i></div>
+            <div class="achievement-content">
+              <div class="achievement-top">
+                <h3>HuBERT Audio Watermarking Framework</h3>
+              </div>
+              <p>Designed and implemented a robust evaluation framework to assess HuBERT-based watermarking performance using 1,000+ diverse audio samples.</p>
             </div>
           </div>
 
-          <div class="achievement-card card">
-            <div class="icon-wrap"><i class="fas fa-file-contract"></i></div>
-            <div class="achievement-info">
-              <h3>Research Paper (In Progress)</h3>
+          <div class="achievement-item glass-card reveal" style="--delay: 0.2s">
+            <div class="achievement-icon"><i class="fas fa-scroll"></i></div>
+            <div class="achievement-content">
+              <div class="achievement-top">
+                <h3>Research Paper (In Progress)</h3>
+                <span class="achievement-date">2025</span>
+              </div>
               <p>Co-authoring paper on HuBERT-based audio watermarking for submission to a recognized peer-reviewed journal.</p>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- CERTIFICATIONS SECTION -->
+    <!-- ═══════════ CERTIFICATIONS ═══════════ -->
     <section id="certifications" class="section">
-      <div class="container fade-in-up">
-        <h2 class="section-title">Certifications</h2>
+      <div class="container">
+        <h2 class="section-heading reveal">
+          <span class="heading-number">06.</span> Certifications
+        </h2>
         <div class="certs-grid">
-          
-          <div class="cert-card card shimmer-border">
+
+          <div class="cert-card glass-card reveal">
+            <div class="cert-shimmer"></div>
+            <div class="cert-icon"><i class="fas fa-robot"></i></div>
             <h3>Generative AI with LLMs</h3>
-            <p class="issuer">DeepLearning.AI & AWS, Coursera</p>
-            <p class="date">May 2026</p>
-            <a href="#" class="btn btn-outline btn-sm">Verify <i class="fas fa-external-link-alt"></i></a>
+            <p class="cert-issuer">DeepLearning.AI & AWS, Coursera</p>
+            <span class="cert-date">May 2026</span>
+            <a href="#" class="cert-verify">Verify <i class="fas fa-external-link-alt"></i></a>
           </div>
 
-          <div class="cert-card card shimmer-border">
+          <div class="cert-card glass-card reveal" style="--delay: 0.1s">
+            <div class="cert-shimmer"></div>
+            <div class="cert-icon"><i class="fas fa-database"></i></div>
             <h3>SQL for Data Science</h3>
-            <p class="issuer">UC Davis, Coursera</p>
-            <p class="date">Apr 2025</p>
-            <a href="#" class="btn btn-outline btn-sm">Verify <i class="fas fa-external-link-alt"></i></a>
+            <p class="cert-issuer">UC Davis, Coursera</p>
+            <span class="cert-date">Apr 2025</span>
+            <a href="#" class="cert-verify">Verify <i class="fas fa-external-link-alt"></i></a>
           </div>
 
-          <div class="cert-card card shimmer-border">
-            <h3>Data Analytics Job Simulation</h3>
-            <p class="issuer">Deloitte, Forage</p>
-            <p class="date">Apr 2025</p>
-            <a href="#" class="btn btn-outline btn-sm">Verify <i class="fas fa-external-link-alt"></i></a>
+          <div class="cert-card glass-card reveal" style="--delay: 0.2s">
+            <div class="cert-shimmer"></div>
+            <div class="cert-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Data Analytics Simulation</h3>
+            <p class="cert-issuer">Deloitte, Forage</p>
+            <span class="cert-date">Apr 2025</span>
+            <a href="#" class="cert-verify">Verify <i class="fas fa-external-link-alt"></i></a>
           </div>
 
-          <div class="cert-card card shimmer-border">
+          <div class="cert-card glass-card reveal" style="--delay: 0.3s">
+            <div class="cert-shimmer"></div>
+            <div class="cert-icon"><i class="fas fa-award"></i></div>
             <h3>NIT Sikkim Research Internship</h3>
-            <p class="issuer">National Institute of Technology Sikkim</p>
-            <p class="date">Jul 2025</p>
-            <a href="#" class="btn btn-outline btn-sm">Verify <i class="fas fa-external-link-alt"></i></a>
+            <p class="cert-issuer">National Institute of Technology Sikkim</p>
+            <span class="cert-date">Jul 2025</span>
+            <a href="#" class="cert-verify">Verify <i class="fas fa-external-link-alt"></i></a>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONIALS SECTION -->
+    <!-- ═══════════ TESTIMONIALS ═══════════ -->
     <section id="testimonials" class="section">
-      <div class="container fade-in-up">
-        <h2 class="section-title">Testimonials</h2>
-        <div class="testimonials-grid">
-          
-          <div class="testimonial-card card">
-            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-            <p class="quote-text">"Sahil demonstrated exceptional technical depth and creativity during his internship. His HuBERT-based watermarking pipeline was novel, well-architected, and showed strong research instincts beyond what is typically expected at this stage."</p>
-            <div class="quote-author">
-              <div class="author-avatar placeholder-avatar-sm"></div>
-              <div class="author-info">
-                <h4>Research Supervisor</h4>
+      <div class="container">
+        <h2 class="section-heading reveal">
+          <span class="heading-number">07.</span> Testimonials
+        </h2>
+        <div class="testimonials-row">
+
+          <div class="testimonial glass-card reveal">
+            <div class="quote-mark">"</div>
+            <p>Sahil demonstrated exceptional technical depth and creativity during his internship. His HuBERT-based watermarking pipeline was novel, well-architected, and showed strong research instincts beyond what is typically expected at this stage.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fas fa-user-tie"></i></div>
+              <div>
+                <strong>Research Supervisor</strong>
                 <span>NIT Sikkim</span>
               </div>
             </div>
           </div>
 
-          <div class="testimonial-card card">
-            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-            <p class="quote-text">"One of the most driven students in our department. Sahil consistently bridges theory and implementation — his backend projects are production-quality, not just academic exercises."</p>
-            <div class="quote-author">
-              <div class="author-avatar placeholder-avatar-sm"></div>
-              <div class="author-info">
-                <h4>Faculty</h4>
+          <div class="testimonial glass-card reveal" style="--delay: 0.15s">
+            <div class="quote-mark">"</div>
+            <p>One of the most driven students in our department. Sahil consistently bridges theory and implementation — his backend projects are production-quality, not just academic exercises.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fas fa-chalkboard-teacher"></i></div>
+              <div>
+                <strong>Faculty</strong>
                 <span>IEM Kolkata</span>
               </div>
             </div>
           </div>
 
-          <div class="testimonial-card card">
-            <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-            <p class="quote-text">"Sahil's ability to work across the full stack — from designing Spring Boot microservices to building ML pipelines — makes him stand out. He delivers, iterates, and documents everything properly."</p>
-            <div class="quote-author">
-              <div class="author-avatar placeholder-avatar-sm"></div>
-              <div class="author-info">
-                <h4>Peer / Collaborator</h4>
+          <div class="testimonial glass-card reveal" style="--delay: 0.3s">
+            <div class="quote-mark">"</div>
+            <p>Sahil's ability to work across the full stack — from designing Spring Boot microservices to building ML pipelines — makes him stand out. He delivers, iterates, and documents everything properly.</p>
+            <div class="testimonial-author">
+              <div class="author-avatar"><i class="fas fa-user-friends"></i></div>
+              <div>
+                <strong>Peer / Collaborator</strong>
                 <span>IEM Kolkata</span>
               </div>
             </div>
@@ -389,39 +512,61 @@
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
+    <!-- ═══════════ CONTACT ═══════════ -->
     <section id="contact" class="section">
-      <div class="container fade-in-up">
-        <h2 class="section-title">Get In Touch</h2>
-        <div class="contact-wrapper">
-          <div class="contact-card card">
-            <form id="contact-form">
+      <div class="container">
+        <h2 class="section-heading reveal">
+          <span class="heading-number">08.</span> Get In Touch
+        </h2>
+        <p class="contact-subtitle reveal">Have a project in mind or want to collaborate? Let's talk.</p>
+        <div class="contact-grid">
+          <form class="contact-form glass-card reveal" id="contact-form">
+            <div class="form-row">
               <div class="form-group">
                 <label for="name">Full Name</label>
-                <input type="text" id="name" name="name" required placeholder="John Doe">
+                <input type="text" id="name" name="name" placeholder="John Doe" required />
               </div>
               <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" required placeholder="john@example.com">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" required />
               </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" name="message" rows="5" required placeholder="Hello Sahil..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Hello Sahil, I'd like to..." required></textarea>
+            </div>
+            <button type="submit" class="btn-glow submit-btn" id="submit-btn">
+              <span class="btn-text">Send Message</span>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+
+          <div class="contact-info reveal" style="--delay: 0.2s">
+            <div class="contact-method">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <h4>Email</h4>
+                <a href="mailto:kumarsahil082004@gmail.com">kumarsahil082004@gmail.com</a>
               </div>
-              <button type="submit" class="btn btn-primary w-100" id="submit-btn">
-                <span class="btn-text">Send Message</span>
-                <i class="fas fa-paper-plane"></i>
-              </button>
-            </form>
-          </div>
-          
-          <div class="contact-direct text-center">
-            <p>Or reach out directly via email:</p>
-            <a href="mailto:kumarsahil082004@gmail.com" class="direct-email">kumarsahil082004@gmail.com</a>
-            <div class="social-icons mx-auto">
-              <a href="https://www.linkedin.com/in/sahilkkk" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-              <a href="https://github.com/SahillKumarr" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://leetcode.com/u/yz1yANXk4J/" target="_blank" aria-label="LeetCode"><i class="fas fa-code"></i></a>
+            </div>
+            <div class="contact-method">
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <h4>Phone</h4>
+                <a href="tel:+917765930204">+91-7765930204</a>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <h4>Location</h4>
+                <span>Kolkata, India</span>
+              </div>
+            </div>
+            <div class="contact-socials">
+              <a href="https://www.linkedin.com/in/sahilkkk" target="_blank" class="social-icon-link"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com/SahillKumarr" target="_blank" class="social-icon-link"><i class="fab fa-github"></i></a>
+              <a href="https://leetcode.com/u/yz1yANXk4J/" target="_blank" class="social-icon-link"><i class="fas fa-code"></i></a>
             </div>
           </div>
         </div>
@@ -429,9 +574,10 @@
     </section>
   </main>
 
+  <!-- FOOTER -->
   <footer>
-    <div class="container footer-content">
-      <p>&copy; 2026 Sahil Kumar &middot; Built with &hearts; and too much Spring Boot</p>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Sahil Kumar &middot; Built with <span class="heart">&hearts;</span> and too much Spring Boot</p>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/sahilkkk" target="_blank">LinkedIn</a>
         <a href="https://github.com/SahillKumarr" target="_blank">GitHub</a>
